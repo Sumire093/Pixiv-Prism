@@ -114,6 +114,7 @@ interface PicrandAPI {
   saveAs: (sourcePath: string) => Promise<boolean>
   deleteImage: (filePath: string) => Promise<{ success: boolean; fileRemoved: boolean }>
   openInFolder: (filePath: string) => Promise<void>
+  openProjectUrl?: () => Promise<boolean>
   getPixivSourceId: (filePath: string) => Promise<string | null>
   scanPixivSources: (folder: string) => Promise<{ token: string, skipped: number, failed: number, rows: { name: string, id: string, index: number }[] }>
   applyPixivSources: (token: string, rows: number[]) => Promise<{ written: number, skipped: number, failed: number }>

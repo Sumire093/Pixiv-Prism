@@ -4,6 +4,8 @@
 
 ## 整体许可
 
+Copyright (C) 2026 Sumire093
+
 本项目整体依据 **GNU General Public License v3.0 or later（GPL-3.0-or-later）** 发布，详见根目录 [LICENSE](LICENSE)。本软件按“现状”提供，不提供任何明示或默示担保。
 
 ## 项目结构与代码归属边界

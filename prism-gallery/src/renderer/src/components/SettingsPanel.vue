@@ -246,6 +246,20 @@
                   <span class="about-version">{{ aboutText('version') }} {{ version }}</span>
                 </div>
                 <p class="about-note">{{ aboutText('intro') }}</p>
+                <div class="about-meta">
+                  <div class="about-meta-row">
+                    <span class="about-meta-label">{{ aboutText('authorLabel') }}</span>
+                    <span class="about-meta-value">{{ projectAuthor }}</span>
+                  </div>
+                  <div class="about-meta-row">
+                    <span class="about-meta-label">{{ aboutText('repoLabel') }}</span>
+                    <button type="button" class="about-repo-link" @click="openProjectRepo">{{ projectRepoUrl }}</button>
+                  </div>
+                  <div class="about-meta-row">
+                    <span class="about-meta-label">{{ aboutText('licenseLabel') }}</span>
+                    <span class="about-meta-value about-meta-mono">GPL-3.0-or-later</span>
+                  </div>
+                </div>
               </div>
               <div class="about-block">
                 <div class="about-subtitle">{{ aboutText('credit') }}</div>
@@ -361,11 +375,16 @@ const activeTab = ref<'func' | 'other' | 'folder'>('func')
 
 // 关于 / 开源许可
 const showAbout = ref(false)
+const projectAuthor = 'Sumire093'
+const projectRepoUrl = 'https://github.com/Sumire093/Pixiv-Prism'
+function openProjectRepo() {
+  void window.picrand.openProjectUrl?.()
+}
 const components = [
   { name: 'Electron · Vue.js · Pinia', lic: 'MIT' },
-  { name: 'v-viewer · Viewer.js · ag-psd · canvas', lic: 'MIT' },
+  { name: 'v-viewer · Viewer.js · ag-psd · gifuct-js', lic: 'MIT' },
   { name: 'Koffi · trash · fs-extra', lic: 'MIT' },
-  { name: 'sharp', lic: 'Apache-2.0' },
+  { name: 'sharp (libvips)', lic: 'Apache-2.0 / LGPL-3.0' },
   { name: 'sax', lic: 'BlueOak-1.0.0' },
 ]
 
@@ -955,4 +974,29 @@ h2 { margin: 0 0 12px; font-size: 16px; color: var(--text-primary); }
   margin: 4px 0 0; font-size: 12px; line-height: 1.6;
   color: var(--text-secondary); word-break: break-word;
 }
+.about-meta {
+  margin-top: 12px; padding: 8px 12px;
+  border: 1px solid var(--border-color); border-radius: 8px;
+  background: var(--bg-input);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.about-meta-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; font-size: 12px; line-height: 1.5;
+}
+.about-meta-label {
+  color: var(--text-muted); flex-shrink: 0;
+}
+.about-meta-value {
+  color: var(--text-primary); font-weight: 500; text-align: right;
+}
+.about-meta-mono {
+  font-family: 'Consolas', 'SF Mono', monospace; font-size: 11px;
+}
+.about-repo-link {
+  background: transparent; border: none; padding: 0; cursor: pointer;
+  color: var(--btn-primary-bg, #0078d4); font-size: 12px; text-align: right;
+  word-break: break-all; text-decoration: none;
+}
+.about-repo-link:hover { text-decoration: underline; }
 </style>

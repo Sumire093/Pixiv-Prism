@@ -69,6 +69,7 @@ const api = {
     return () => { ipcRenderer.removeListener('pixiv-source-progress', handler) }
   },
   openPixivSource: (filePath: string): Promise<boolean> => ipcRenderer.invoke('open-pixiv-source', filePath),
+  openProjectUrl: (): Promise<boolean> => ipcRenderer.invoke('open-project-url'),
   openWithDefault: (filePath: string) => ipcRenderer.invoke('open-with-default', filePath),
   importImagesToFolder: (imgPaths: string[], destFolder: string) => ipcRenderer.invoke('import-images-to-folder', imgPaths, destFolder),
   copyImageToClipboard: (filePath: string) => ipcRenderer.invoke('copy-image-to-clipboard', filePath),

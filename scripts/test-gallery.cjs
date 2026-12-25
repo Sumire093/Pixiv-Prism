@@ -340,7 +340,7 @@ async function verify(){
   assert.equal(await background('.settings-panel .close-btn'),'rgb(0, 120, 212)');
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".settings-panel .close-btn")).color'),'rgb(255, 255, 255)');
   await evaluate('document.querySelectorAll(".settings-tab")[1].click()');
-  for(const [lang,title,heading] of [['en','Prism Gallery','Acknowledgments'],['zh-Hant','Prism 圖庫','專案致謝'],['zh','Prism 图库','项目致谢']]){
+  for(const [lang,title,heading] of [['en','pixiv-Prism','License & Acknowledgments'],['zh-Hant','pixiv-Prism','開源授權與致謝'],['zh','pixiv-Prism','开源许可与致谢']]){
    await evaluate(`(() => {
     const select=document.querySelector('option[value="zh-Hant"]').parentElement;
     select.value="${lang}";
@@ -352,7 +352,8 @@ async function verify(){
    assert.equal(await evaluate('document.querySelector(".about-title").textContent'),title);
    const content=await evaluate('document.querySelector(".about-window").innerText');
    assert.ok(content.includes(heading)&&content.includes(require('../package.json').version),content);
-   assert.doesNotMatch(content,/onnxruntime|better-sqlite3|xenova|ffmpeg|codec patents|视频|視訊/i);
+   assert.ok(content.includes('Sumire093')&&content.includes('https://github.com/Sumire093/Pixiv-Prism')&&content.includes('GPL-3.0-or-later'),content);
+   assert.doesNotMatch(content,/onnxruntime|better-sqlite3|xenova|ffmpeg|codec patents|canvas|视频|視訊/i);
    await evaluate('document.querySelector(".about-close").click()');
   }
   const {readSource}=require('../pixiv-xmp.cjs');

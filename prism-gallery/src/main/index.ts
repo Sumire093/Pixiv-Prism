@@ -2867,7 +2867,14 @@ ipcMain.handle('delete-image', async (_event, filePath: string) => {
   return { success: true, fileRemoved }
 })
 
+const PROJECT_REPO_URL = 'https://github.com/Sumire093/Pixiv-Prism'
+
 ipcMain.handle('open-in-folder', (_event, filePath: string) => { shell.showItemInFolder(filePath) })
+
+ipcMain.handle('open-project-url', async () => {
+  await shell.openExternal(PROJECT_REPO_URL)
+  return true
+})
 
 ipcMain.handle('open-with-default', (_event, filePath: string) => {
   if (!isGalleryImage(filePath) && extname(filePath).toLowerCase() !== '.ico') return 'Unsupported image format'
