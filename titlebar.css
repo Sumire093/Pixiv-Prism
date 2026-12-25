@@ -1,0 +1,94 @@
+:root{
+ --surface-chrome:#fafafa;
+ --surface-content:#fff;
+ --border-subtle:#dcdcdc;
+ --titlebar-height:48px;
+ --frame-inset:8px;
+ --frame-border:1px;
+ --frame-radius:10px;
+ --btn-size:28px;
+ --btn-gap:4px;
+}
+html,body,.titlebar,.content-frame,button,#id-search,.search-fields,#search-id{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--surface-chrome);font:12px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.titlebar{
+ height:var(--titlebar-height);display:flex;align-items:center;
+ padding:0 12px var(--frame-border);
+ background:var(--surface-chrome);color:#292a30;-webkit-app-region:drag;user-select:none;
+}
+.content-frame{
+ position:fixed;
+ top:calc(var(--titlebar-height) - var(--frame-border));
+ inset-inline:var(--frame-inset);
+ bottom:var(--frame-inset);
+ background:var(--surface-content);
+ border:var(--frame-border) solid var(--border-subtle);
+ border-radius:var(--frame-radius);
+ pointer-events:none;
+}
+.history-buttons,.window-buttons{
+ display:flex;align-items:center;gap:var(--btn-gap);-webkit-app-region:no-drag;
+}
+.window-buttons{margin-left:auto}
+button{
+ display:grid;place-items:center;width:var(--btn-size);height:var(--btn-size);
+ padding:0;border:0;border-radius:50%;background:transparent;color:#555a64;
+ cursor:pointer;-webkit-app-region:no-drag;
+ transition:background-color .15s,color .15s;
+}
+button:hover:not(:disabled){background:rgba(0,0,0,.06);color:#22262e}
+button:active:not(:disabled){background:rgba(0,0,0,.1)}
+#settings[aria-expanded="true"]{background:rgba(0,0,0,.08);color:#22262e}
+button:disabled{color:#bfc0c7;cursor:default}
+button:focus-visible{outline:2px solid #87b3ed;outline-offset:-2px}
+svg{
+ width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
+}
+
+.window-buttons button{border-radius:8px}
+.window-buttons svg{width:13px;height:13px;stroke-width:1.15}
+.window-buttons .pin-icon{width:22px;height:22px}
+.window-buttons .pin-icon path{stroke-width:52}
+#pin[aria-pressed="true"]{background:rgba(142,180,255,.16);color:#3163a8}
+#pin[aria-pressed="true"]:hover{background:rgba(142,180,255,.24)}
+.restore-icon,#maximize[data-maximized="true"] .maximize-icon{display:none}
+#maximize[data-maximized="true"] .restore-icon{display:block}
+
+#id-search{
+ --expanded-width:clamp(216px,23vw,288px);
+ position:relative;width:var(--btn-size);height:30px;margin:0;
+ overflow:clip;border-radius:15px;-webkit-app-region:no-drag;
+ transition:width .28s cubic-bezier(.22,.8,.22,1),background-color .18s,box-shadow .18s;
+}
+#id-search.open{
+ width:var(--expanded-width);background:var(--surface-content);box-shadow:inset 0 0 0 1px #dcdde4;
+}
+#id-search.open:focus-within{box-shadow:inset 0 0 0 1px #96bdec}
+#id-search.open.invalid{box-shadow:inset 0 0 0 1px #d05050}
+.search-fields{
+ display:flex;align-items:center;gap:9px;position:absolute;left:4px;top:50%;
+ transform:translateY(-50%);width:calc(var(--expanded-width) - 38px);opacity:0;
+}
+.open .search-fields{opacity:1;transition:opacity .14s .07s}
+#search-kind{flex:none;width:48px;height:22px;border-radius:11px;color:#276eb7;background:#e8f2ff;font:inherit}
+#search-kind:hover{background:#d8eaff;color:#276eb7}
+.kind-mask{height:18px;line-height:18px;overflow:hidden}
+.kind-labels,.kind-labels span{display:block}
+.kind-labels{transition:transform .22s cubic-bezier(.22,.75,.25,1)}
+#search-kind.artist .kind-labels{transform:translateY(-50%)}
+#search-id{
+ flex:1;min-width:0;border:none;outline:none;background:transparent;color:#292a30;
+ padding:0;user-select:text;font:inherit;font-size:13px;line-height:22px;caret-color:#1674cd;
+}
+#search-submit{
+ position:absolute;right:0;top:50%;transform:translateY(-50%);
+ width:var(--btn-size);height:var(--btn-size);border-radius:50%;
+}
+.open #search-submit{
+ right:3px;width:24px;height:24px;color:#256fba;
+}
+.open #search-submit:hover{background:#e8f2ff;color:#256fba}
+@media (prefers-reduced-motion:reduce){
+ button,#id-search,.open .search-fields,.kind-labels{transition:none}
+}

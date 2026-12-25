@@ -1,0 +1,37 @@
+{
+  "name": "prism-gallery",
+  "version": "2.77.0",
+  "description": "Prism Gallery (modified from PicRand 2.77.0)",
+  "author": "Prism",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:renderer": "npx vite",
+    "dev:electron": "npx electron .",
+    "check-encoding": "node scripts/check-encoding.js",
+    "build": "vite build --config src/renderer/vite.config.ts && electron-vite build",
+    "build:refboard": "(cmake -S refboard-d2d -B refboard-d2d/build && cmake --build refboard-d2d/build --config Release) || (call refboard-d2d\\build_refboard.bat 2>nul || echo cmake and MSVC both unavailable - using prebuilt binary if exists)"
+  },
+  "dependencies": {
+    "ag-psd": "^30.1.1",
+    "fs-extra": "^11.2.0",
+    "gifuct-js": "^2.1.2",
+    "koffi": "^3.0.2",
+    "sharp": "^0.33.0",
+    "trash": "^9.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "electron-vite": "^2.3.0",
+    "pinia": "^2.1.7",
+    "rcedit": "^5.0.2",
+    "typescript": "^5.4.0",
+    "v-viewer": "^3.0.1",
+    "vite": "^5.4.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^2.0.0"
+  }
+}

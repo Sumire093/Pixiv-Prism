@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;background:transparent}
+body{font:13px "Segoe UI","Microsoft YaHei UI",sans-serif}
+#loading-screen{position:fixed;inset:0;display:grid;place-items:center;background:#f8fafc;opacity:1;transition:opacity 360ms ease-out}
+.loading-content{display:flex;flex-direction:column;align-items:center;padding:32px;text-align:center}
+.logo{display:block;border-radius:14px;margin-bottom:29px}
+.spinner{width:24px;height:24px;border:2px solid #dfebf7;border-top-color:#0096f9;border-radius:50%;animation:spin 850ms linear infinite}
+#loading-title{color:#50637c;font-size:13px;margin:17px 0 0}
+#loading-hint{color:#99a5b6;font-size:11px;line-height:1.8;margin:9px 0 0}
+.recovery{display:flex;gap:8px}
+button{font:inherit;border:1px solid #d9e5f2;background:#fff;color:#355473;border-radius:8px;padding:8px 16px;margin-top:18px;cursor:pointer}
+button:hover{background:#edf5fe}
+#retry{background:#0078d4;color:#fff;border-color:transparent}
+#retry:hover{background:#006cbe}
+button:focus-visible{outline:2px solid #8fc4f8;outline-offset:3px}
+#loading-screen.failed .spinner{animation:none;border-color:#d9e3ee;border-top-color:#9cacbf}
+#loading-screen.leaving{opacity:0;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation-duration:1800ms}#loading-screen{transition-duration:120ms}}

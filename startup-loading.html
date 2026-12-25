@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prism</title><link rel="stylesheet" href="startup-loading.css"><script src="startup-loading.js" defer></script></head>
+<body><main id="loading-screen" aria-busy="true">
+  <div class="loading-content">
+    <img class="logo" src="assets/pixiv.png" alt="Prism" width="68" height="68">
+    <span class="spinner" aria-hidden="true"></span>
+    <p id="loading-title" role="status" aria-live="polite">正在加载 Prism…</p>
+    <p id="loading-hint">请稍候</p>
+    <div class="recovery">
+      <button id="previous" hidden>返回上一页</button>
+      <button id="retry" hidden>重新加载</button>
+      <button id="home" hidden>返回首页</button>
+    </div>
+  </div>
+</main></body></html>

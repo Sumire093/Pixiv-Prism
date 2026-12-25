@@ -1,0 +1,53 @@
+'use strict';
+const {app,session,BrowserWindow}=require('electron');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {setTimeout:wait}=require('node:timers/promises');
+const base=path.resolve(process.argv[2]||'.build/installer/win-unpacked/resources');
+const {createWebCache}=require(path.join(base,'app.asar/web-cache.cjs'));
+const {showDirectory}=require(path.join(base,'app.asar/close-dialog.cjs'));
+const profile=fs.mkdtempSync(path.join(app.getPath('temp'),'pixiv-cache-test-'));
+app.setPath('userData',profile);
+const server=require('node:http').createServer((req,res)=>{
+ res.setHeader('Cache-Control','max-age=3600');
+ if(req.url==='/script.js'){
+  res.setHeader('Content-Type','application/javascript');
+  res.end('localStorage.test="keep";'+'var sample=1;'.repeat(30000));
+ }else res.end('<script src="/script.js"></script>');
+});
+setTimeout(()=>app.exit(2),25000);
+app.whenReady().then(async()=>{
+ const modules=path.join(base,'prism-gallery/node_modules');
+ const psd=require(path.join(modules,'ag-psd'));
+ psd.initializeCanvas(undefined,(w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4)}));
+ const buf=psd.writePsdBuffer({width:2,height:2,imageData:{width:2,height:2,data:new Uint8ClampedArray(16)},children:[]});
+ assert.equal(psd.readPsd(buf,{skipLayerImageData:true,skipThumbnail:true,useImageData:true}).width,2);
+ assert.ok(require(path.join(modules,'gifuct-js')).parseGIF);
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const url='http://127.0.0.1:'+server.address().port;
+ const ses=session.fromPartition('persist:pixiv-probe');
+ const win=new BrowserWindow({show:false,webPreferences:{session:ses}});
+ const cache=createWebCache(ses,profile);
+ await ses.cookies.set({url,name:'login',value:'keep'});
+ await win.loadURL(url);await wait(700);
+ const start=await cache('read');
+ console.log('before',start);
+ assert.equal(start.limit,200);
+ assert.ok(start.total>100000);
+ const done=showDirectory(win,{cache});
+ const view=win.contentView.children.at(-1).webContents;
+ const js=s=>view.executeJavaScript(s);
+ await wait(400);
+ await js("document.querySelector('select').value='0';document.querySelector('select').dispatchEvent(new Event('change'))");
+ await wait(200);
+ assert.equal((await createWebCache(ses,profile)('read')).limit,0);
+ await js("document.querySelector('.modal-cancel').click()");
+ for(let i=0;i<100;i++){await wait(80);if(await js("document.querySelector('#status').textContent.includes('清理完成')"))break;}
+ console.log(await js('document.body.innerText'));
+ const after=await cache('read');console.log('after',after);
+ assert.ok(after.total<start.total);
+ await js("document.querySelector('.modal-confirm').click()");
+ await done;
+ assert.equal((await ses.cookies.get({name:'login'}))[0].value,'keep');
+ assert.equal(await win.webContents.executeJavaScript('localStorage.test'),'keep');
+ console.log('PASS');server.close();app.exit(0);
+}).catch(e=>{console.error(e);app.exit(1)});

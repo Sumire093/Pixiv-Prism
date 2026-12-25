@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prism</title><link rel="stylesheet" href="titlebar.css"><script src="titlebar.js" defer></script></head>
+<body><header class="titlebar">
+ <div class="history-buttons" aria-label="浏览历史">
+  <button id="back" type="button" disabled aria-label="返回上一页" title="返回（Alt+←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg></button>
+  <button id="forward" type="button" disabled aria-label="前进到下一页" title="前进（Alt+→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 7 7-7 7M20 12H4"/></svg></button>
+  <button id="home" type="button" aria-label="Pixiv 首页" title="返回 Pixiv 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></svg></button>
+  <button id="new-window" type="button" aria-label="在新窗口打开当前页" title="在新窗口打开当前页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+  <button id="settings" type="button" aria-label="设置" aria-haspopup="menu" aria-expanded="false" title="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.6 2.4-2 .9-2.2-1.1-2 3.4L5 10.3v2.4l-1.8 1.7 2 3.4 2.2-1.1 2 .9.6 2.4h4l.6-2.4 2-.9 2.2 1.1 2-3.4-1.8-1.7v-2.4l1.8-1.7-2-3.4-2.2 1.1-2-.9L14 3z"/><circle cx="12" cy="11.5" r="2.8"/></svg></button>
+  <form id="id-search" role="search" aria-label="通过 ID 直达" autocomplete="off">
+   <div class="search-fields" id="search-fields" inert>
+    <button id="search-kind" type="button" title="切换到画师" aria-label="作品，切换到画师">
+     <span class="kind-mask" aria-hidden="true"><span class="kind-labels"><span>作品</span><span>画师</span></span></span>
+    </button>
+    <input id="search-id" type="text" inputmode="numeric" spellcheck="false" aria-label="作品 ID">
+   </div>
+   <button id="search-submit" type="submit" aria-label="搜索作品或画师 ID" title="搜索作品或画师 ID" aria-controls="search-fields" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+  </form>
+ </div>
+ <div class="window-buttons" aria-label="窗口控制">
+  <button id="pin" type="button" aria-label="窗口置顶" aria-pressed="false" title="窗口置顶">
+   <svg class="pin-icon" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M665.5 256l-76.8 76.8v122.9a153.6 153.6 0 0 1 76.8 133h-128v153.6l-25.6 25.6-25.6-25.6V588.7h-128a153.47 153.47 0 0 1 76.8-133V332.8L358.3 256" stroke-width="52"/></svg>
+  </button>
+  <button id="minimize" type="button" aria-label="最小化" title="最小化">
+   <svg viewBox="0 0 12 12" aria-hidden="true"><line x1="1" y1="6" x2="11" y2="6"/></svg>
+  </button>
+  <button id="maximize" type="button" aria-label="最大化" title="最大化">
+   <svg class="maximize-icon" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1.2"/></svg>
+   <svg class="restore-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 3V1.5h6.5V8H9"/><rect x="1.5" y="4" width="6.5" height="6.5" rx="1"/></svg>
+  </button>
+  <button id="close" type="button" aria-label="关闭" title="关闭">
+   <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m1.5 1.5 9 9M10.5 1.5l-9 9"/></svg>
+  </button>
+ </div>
+</header><div class="content-frame" aria-hidden="true"></div></body></html>

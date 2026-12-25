@@ -1,0 +1,62 @@
+# pixiv-Prism 开发指南
+
+本仓库包含以下主要部分，请始终在仓库根目录执行构建与测试命令：
+
+- **根目录（`entry.cjs`、`shell-main.cjs` 等）**：Prism 桌面客户端主程序源码。统一入口为 `entry.cjs`（默认启动客户端主窗口 `shell-main.cjs`，传入 `--pixiv-gallery` 时加载内置图库）。
+- **`prism-gallery/`**：基于 PicRand `v2.77.0` 深度改造的内置图库源码，其中 `prism-gallery/refboard-d2d/` 为 Direct2D 悬浮参考板 C++ 源码。
+- **`scripts/` 与 `test/`**：依赖暂存、图库编译、图标生成、安装程序校验、离线单元测试及 Electron 集成测试脚本。
+
+## 环境要求（Windows x64）
+
+- **Node.js**：24.9 或更高版本（内置 `node:sqlite`）
+- **npm**：随 Node.js 附带
+- **CMake** 与 **Visual Studio 2022 C++ Build Tools**（用于编译参考板 `RefBoardHost.exe`）
+
+## 从零安装与构建
+
+在仓库根目录的 PowerShell 中依次执行：
+
+```powershell
+npm.cmd ci
+npm.cmd run setup
+npm.cmd ci --prefix prism-gallery --ignore-scripts
+node scripts/stage-gallery.cjs
+```
+
+`node scripts/stage-gallery.cjs` 会自动完成以下工作，无需任何外部二进制发行包或预置图标：
+
+1. 按 `prism-gallery/package-lock.json` 安装 6 个运行期依赖（`ag-psd`、`fs-extra`、`gifuct-js`、`koffi`、`sharp`、`trash`，全程 `--ignore-scripts`）。
+2. 检查或自动调用 CMake 编译 `prism-gallery/refboard-d2d` 得到 `RefBoardHost.exe`。
+3. 按实际打入的运行期依赖动态生成 `.build/embedded-gallery/licenses/THIRD_PARTY.txt`。
+4. 调用 `scripts/build-gallery.cjs` 生成 Prism 折纸图标 V3（`assets/pixiv.png`、`assets/pixiv.ico` 及图库图标）并编译图库前后端。
+
+## 本地运行与测试
+
+```powershell
+npm.cmd run check
+npm.cmd test
+npm.cmd start
+```
+
+### 常用开发命令
+
+- 仅修改 `prism-gallery/` 源码后，运行 `node scripts/build-gallery.cjs` 重新编译图库即可；修改编码或文案后可运行 `node prism-gallery/scripts/check-encoding.js` 检查源文件编码。
+- 单独重新生成图标可运行 `node scripts/generate-prism.cjs`。
+- 常规运行下所有图库性能/扫描/托盘调试日志默认关闭；排障时可临时设置环境变量 `PRISM_DEBUG_PERF=1` 开启。
+
+### 集成测试
+
+- 界面与下载集成测试：`npm.cmd run test:startup-ui`、`npm.cmd run test:navigation-ui`、`npm.cmd run test:download-ui` 与 `.\node_modules\.bin\electron.cmd scripts/test-source-integration.cjs`。
+- 离线单元测试（`npm.cmd test`）和原生图像解码测试（`.\node_modules\.bin\electron.cmd scripts/test-native-images.cjs .build/win-unpacked/resources`）均在运行期动态生成所需测试图片，无需额外准备外部图片素材。
+- 图库端到端测试（`node scripts/test-gallery.cjs`，默认使用 `.build/win-unpacked/Prism.exe`）：如需覆盖大样本滚动与预览测试，可通过环境变量 `PIXIV_TEST_IMAGES_DIR` 指定本地测试图片目录。
+
+## 打包与发布
+
+- **NSIS 安装包**：运行 `npm.cmd run dist:win` 生成 `Prism-Installer-<版本号>-x64.exe`（输出至 `.build/installer/`，可通过环境变量 `PIXIV_INSTALLER_DIR` 指定额外复制目录），随后运行 `node scripts/verify-installer.cjs` 校验 ASAR 内容、运行期依赖边界、安装模式标记与图标。
+- **解包测试目录**：运行 `npm.cmd run pack:win` 输出解包后的运行目录至 `.build/win-unpacked/`（并启用 Windows LZX 压缩），用于本地调试打包态及运行 `scripts/test-native-images.cjs`、`scripts/test-gallery.cjs` 等集成测试。
+- 当前构建默认未启用 Windows 代码签名。
+
+## 贡献与合规说明
+
+- 请勿提交本地构建产物（`.build/`、`node_modules/`）、生成图片/图标、用户会话数据或任何凭据。
+- 许可、项目原创边界、上游修改记录与第三方依赖声明见根目录 [LICENSE](../LICENSE) 与 [NOTICE.md](../NOTICE.md)。

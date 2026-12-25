@@ -1,0 +1,29 @@
+{
+  "name": "pixiv-prism",
+  "version": "0.1.64",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "author": "Sumire093",
+  "description": "Prism — unofficial pixiv desktop client",
+  "main": "entry.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check entry.cjs && node --check shell-main.cjs && node --check pixiv-taskbar.cjs && node --check window-pin.cjs && node --check window-bounds.cjs && node --check refboard-launch.cjs && node --check web-cache.cjs && node --check close-dialog.cjs && node --check close-dialog-preload.cjs && node --check startup-loader.cjs && node --check startup-preload.cjs && node --check startup-loading.js && node --check navigation-controls.cjs && node --check titlebar-preload.cjs && node --check titlebar.js && node --check settings-menu.cjs && node --check settings-menu-preload.cjs && node --check settings-menu.js && node --check image-downloads.cjs && node --check image-safety.cjs && node --check image-transfer.cjs && node --check image-transfer-preload.cjs && node --check pixiv-xmp.cjs && node --check pixiv-backfill.cjs && node --check gallery-launch.cjs",
+    "test": "node --test test/*.test.cjs",
+    "setup": "node --use-env-proxy node_modules/electron/install.js",
+    "test:startup-ui": "electron scripts/test-startup-loader.cjs",
+    "test:navigation-ui": "electron scripts/test-titlebar.cjs",
+    "pack:win": "electron-builder --dir --win --x64 --config electron-builder.config.cjs && node scripts/compact-runtime.cjs .build/win-unpacked",
+    "compact:win": "node scripts/compact-runtime.cjs",
+    "test:download-ui": "electron scripts/test-image-downloads.cjs",
+    "dist:win": "electron-builder --win nsis --x64 --config electron-builder.installer.cjs"
+  },
+  "productName": "Prism",
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "sax": "1.6.1"
+  }
+}

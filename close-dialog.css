@@ -1,0 +1,128 @@
+/* The desktop shell and gallery use the same dialog controls. */
+body.pixiv-exit {
+  margin: 0; user-select: none; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  --modal-bg: #fff;
+  --dialog-radius: 12px;
+  --border-color: rgba(0,0,0,.08);
+  --text-primary: rgba(0,0,0,.8);
+  --text-secondary: #555;
+  --bg-input-solid: #f4f4f4;
+}
+.pixiv-exit * { box-sizing: border-box; }
+/* 关闭确认对话框 — Windows 原生风格 */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-box {
+  background: var(--modal-bg, #1e1e2e);
+  border: 1px solid var(--border-color);
+  border-radius: var(--dialog-radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  width: 400px; max-width: 90vw;
+  padding: 24px;
+}
+.modal-body {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 24px;
+}
+.modal-icon {
+  font-size: 32px; line-height: 1; flex-shrink: 0;
+  color: #e0a800;
+}
+.modal-text { flex: 1; min-width: 0; }
+.folder-icon, .directory .warning-icon { display: none; }
+.directory .folder-icon { display: block; color: #0078d4; }
+.directory .modal-desc {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: 40vh;
+  overflow-y: auto;
+  user-select: text;
+}
+.modal-title {
+  font-size: 14px; font-weight: 600; color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.modal-desc {
+  font-size: 13px; color: var(--text-secondary);
+  line-height: 1.5;
+}
+.modal-actions {
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+.modal-btn {
+  height: 32px; padding: 0 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px; cursor: pointer;
+  background: var(--bg-input-solid, #333);
+  color: var(--text-primary);
+  min-width: 72px; text-align: center;
+}
+.modal-btn:hover { filter: brightness(1.15); }
+.modal-btn:active { filter: brightness(0.9); }
+.modal-btn:focus-visible { outline: 2px solid #0078d4; outline-offset: 1px; }
+.modal-confirm {
+  background: #0078d4; color: #fff; border-color: #0078d4;
+}
+.modal-confirm:hover { background: #106ebe; }
+.modal-confirm:active { background: #005a9e; }
+
+.cache .modal-icon { display:none; }
+.cache .modal-body { margin-bottom:16px; }
+.cache .modal-title { font-size:16px; margin-bottom:14px; }
+.cache #message { white-space:pre-line; min-height:40px; }
+.cache label, .directory label { display:flex; align-items:center; justify-content:space-between;
+ font-size:14px; color:#333; padding:14px 0; border-top:1px solid var(--border-color); }
+.cache select, .directory select { border:1px solid #ddd; background:#f7f8fa; color:#333;
+ padding:5px 8px; border-radius:6px; font:inherit; }
+.cache #status, .directory #dir-status { margin-bottom:20px; min-height:20px; }
+.cache .modal-cancel { margin-right:auto; }
+.cache :disabled, .directory :disabled { opacity:.55; cursor:default; }
+
+body.pixiv-exit .modal-overlay {
+  background-color: transparent;
+}
+body.pixiv-exit .modal-box {
+  transform: scale(0.9);
+  opacity: 0.8;
+}
+body.pixiv-exit.open .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: background-color 200ms ease-out;
+}
+body.pixiv-exit.open .modal-box {
+  transform: none;
+  opacity: 1;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+}
+body.pixiv-exit.closing .modal-overlay {
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 120ms ease-in;
+}
+body.pixiv-exit.closing .modal-box {
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 120ms cubic-bezier(0.4, 0, 0.2, 1), opacity 120ms ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.pixiv-exit .modal-box {
+    transform: none;
+  }
+  body.pixiv-exit.open .modal-overlay {
+    transition: background-color 80ms ease-out;
+  }
+  body.pixiv-exit.open .modal-box {
+    transition: opacity 80ms ease-out;
+  }
+  body.pixiv-exit.closing .modal-overlay {
+    transition: background-color 80ms ease-in;
+  }
+  body.pixiv-exit.closing .modal-box {
+    transform: none;
+    transition: opacity 80ms ease-in;
+  }
+}
