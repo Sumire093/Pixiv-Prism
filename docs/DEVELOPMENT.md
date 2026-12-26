@@ -10,7 +10,7 @@
 
 - **Node.js**：24.9 或更高版本（内置 `node:sqlite`）
 - **npm**：随 Node.js 附带
-- **CMake** 与 **Visual Studio 2022 C++ Build Tools**（用于编译参考板 `RefBoardHost.exe`）
+- **CMake 3.21+** 与 **VS 2022 C++ Build Tools 或 MinGW-w64 x64 + Ninja**（用于编译参考板 `RefBoardHost.exe`）
 
 ## 从零安装与构建
 
@@ -26,7 +26,7 @@ node scripts/stage-gallery.cjs
 `node scripts/stage-gallery.cjs` 会自动完成以下工作，无需任何外部二进制发行包或预置图标：
 
 1. 按 `prism-gallery/package-lock.json` 安装 6 个运行期依赖（`ag-psd`、`fs-extra`、`gifuct-js`、`koffi`、`sharp`、`trash`，全程 `--ignore-scripts`）。
-2. 检查或自动调用 CMake 编译 `prism-gallery/refboard-d2d` 得到 `RefBoardHost.exe`。
+2. 调用 CMake 编译 `prism-gallery/refboard-d2d` 得到 `RefBoardHost.exe`。
 3. 按实际打入的运行期依赖动态生成 `.build/embedded-gallery/licenses/THIRD_PARTY.txt`。
 4. 调用 `scripts/build-gallery.cjs` 生成 Prism 折纸图标 V3（`assets/pixiv.png`、`assets/pixiv.ico` 及图库图标）并编译图库前后端。
 
@@ -37,6 +37,14 @@ npm.cmd run check
 npm.cmd test
 npm.cmd start
 ```
+
+### 参考板编译与排错
+
+使用 CMake 3.21 或更高版本。默认优先通过 vswhere 检测 Visual Studio 2022 的 x64 C++ 工具（安装“使用 C++ 的桌面开发”和 Windows SDK）。也可将 x64 MinGW-w64 的 g++、windres 和 Ninja 加入 PATH。只有 Visual Studio 生成器使用 `-A x64`。
+
+运行 `node scripts/build-refboard.cjs` 可单独编译参考板。两个工具链分别使用 `prism-gallery/refboard-d2d/build/msvc` 和 `build/mingw`，输出为各自目录中的 `Release/RefBoardHost.exe`。修改后运行 `node scripts/stage-gallery.cjs`，它会先增量编译，再将当前产物复制到图库。旧版 resources 目录中的 EXE 不会被复用。
+
+如需选择工具链，在 PowerShell 中设置 `$env:PRISM_REFBOARD_TOOLCHAIN = 'msvc'` 或 `'mingw'`，设为 `'auto'` 恢复自动检测。若 Visual Studio 缺少 SDK，请补装 SDK 或切换到完整的 MinGW 工具链。若报告找不到工具，使用 `Get-Command cmake,g++,windres,ninja` 检查 PATH。若移动过项目且 CMake 提示缓存路径不匹配，请先移走对应工具链的构建目录，再运行编译。
 
 ### 常用开发命令
 

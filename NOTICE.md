@@ -82,4 +82,5 @@ Copyright (C) 2026 Sumire093
 
 - **Electron / Chromium**：随安装包根目录自带 `LICENSE.electron.txt` 与 `LICENSES.chromium.html`。
 - **`@img/sharp-win32-x64`（`sharp` / `libvips`）**：遵循 `Apache-2.0 AND LGPL-3.0-or-later`，其动态链接的 `libvips` 源码可从 <https://github.com/lovell/sharp> 与 <https://github.com/libvips/libvips> 对应版本标签获取。
-- **其他运行期依赖**（如 `koffi`、`trash`、`ag-psd`、`fs-extra`、`gifuct-js`、`sax` 等）：汇总于构建生成的 `THIRD_PARTY.txt`。
+- **其他运行期依赖**（如 `koffi`、`trash`、`ag-psd`、`fs-extra`、`gifuct-js` 等）汇总于图库的 `licenses/THIRD_PARTY.txt`。
+- 主程序的 **sax** 许可单独保存在 `licenses/sax.txt`。两份文件均位于安装目录的 `resources/prism-gallery/` 下。

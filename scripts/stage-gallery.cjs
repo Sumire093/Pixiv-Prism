@@ -32,20 +32,6 @@ function runNpm(args,cwd){
  execFileSync(process.platform==='win32'?'npm.cmd':'npm',args,{cwd,stdio:'inherit',windowsHide:true,shell:process.platform==='win32'});
 }
 
-function ensureRefBoardHost(){
- const stagedHost=path.join(source,'resources','refboard','RefBoardHost.exe');
- if(fs.existsSync(stagedHost))return stagedHost;
- const refboardDir=path.join(source,'refboard-d2d');
- const builtHost=path.join(refboardDir,'build','Release','RefBoardHost.exe');
- if(!fs.existsSync(builtHost)){
-  execFileSync('cmake',['-S',refboardDir,'-B',path.join(refboardDir,'build'),'-A','x64'],{cwd:source,stdio:'inherit',windowsHide:true});
-  execFileSync('cmake',['--build',path.join(refboardDir,'build'),'--config','Release'],{cwd:source,stdio:'inherit',windowsHide:true});
- }
- if(!fs.existsSync(builtHost))throw new Error('Missing compiled RefBoardHost.exe: '+builtHost);
- fs.mkdirSync(path.dirname(stagedHost),{recursive:true});
- fs.copyFileSync(builtHost,stagedHost);
- return stagedHost;
-}
 
 function collectRuntimePackages(modulesDir){
  const packages=[];
@@ -119,6 +105,7 @@ function writeThirdPartyNotices(modulesDir,destination){
  fs.writeFileSync(destination,lines.join('\n'),'utf8');
 }
 
+const host = require("./build-refboard.cjs").buildRefBoard();
 fs.mkdirSync(target,{recursive:true});
 removeSafely(stageDir);
 fs.mkdirSync(stageDir,{recursive:true});
@@ -134,10 +121,10 @@ removeSafely(stageDir);
 
 fs.rmSync(path.join(target,'out','main','steam-check.cjs'),{force:true});
 copy(path.join(source,'src','main','thumb-worker-v2.cjs'),path.join('out','main','thumb-worker-v2.cjs'));
-copy(ensureRefBoardHost(),'refboard/RefBoardHost.exe');
+copy(host,'refboard/RefBoardHost.exe');
 copy(path.join(source,'LICENSE'),'LICENSE');
 const saxLicense=path.join(root,'node_modules','sax','LICENSE.md');
-if(fs.existsSync(saxLicense))copy(saxLicense,'licenses/sax.txt');
+copy(saxLicense,'licenses/sax.txt');
 writeThirdPartyNotices(stagedModules,path.join(target,'licenses','THIRD_PARTY.txt'));
 
 require('./build-gallery.cjs')().then(()=>console.log(target)).catch(e=>{console.error(e);process.exitCode=1});

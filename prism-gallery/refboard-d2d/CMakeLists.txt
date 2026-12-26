@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21...3.31)
 project(RefBoardHost LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -12,14 +12,29 @@ add_executable(RefBoardHost
     src/main.cpp
 )
 
-target_compile_options(RefBoardHost PRIVATE /utf-8)
-
-# Feed the DPI-aware manifest to the linker (avoids duplicate MANIFEST:1 from RC + auto-embed)
-target_link_options(RefBoardHost PRIVATE
-    "/MANIFEST:EMBED"
-    "/MANIFESTINPUT:${CMAKE_SOURCE_DIR}/refboard.manifest"
-    "/MANIFESTUAC:NO"
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "RefBoardHost needs a 64-bit compiler")
+endif()
+set_target_properties(RefBoardHost PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/Release"
 )
+if(MSVC)
+    target_compile_options(RefBoardHost PRIVATE /utf-8)
+    target_link_options(RefBoardHost PRIVATE
+        "/MANIFEST:EMBED"
+        "/MANIFESTINPUT:${CMAKE_SOURCE_DIR}/refboard.manifest"
+        "/MANIFESTUAC:NO"
+    )
+elseif(MINGW)
+    # Keep the preprocessor input relative. windres can split absolute paths at spaces.
+    add_custom_command(OUTPUT refboard-res.o
+        COMMAND windres -O coff -i refboard.rc -o "${CMAKE_CURRENT_BINARY_DIR}/refboard-res.o"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        DEPENDS refboard.rc refboard.manifest
+        VERBATIM
+    )
+    target_sources(RefBoardHost PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/refboard-res.o")
+endif()
 
 target_link_libraries(RefBoardHost
     d2d1
@@ -27,6 +42,7 @@ target_link_libraries(RefBoardHost
     dxgi
     dwrite
     windowscodecs
+    winmm
     comctl32
 )
 

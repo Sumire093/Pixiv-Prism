@@ -31,7 +31,7 @@ const icon=fs.readFileSync('assets/pixiv.ico');
 assert.equal(icon.readUInt16LE(4),9);
 assert.deepEqual(Array.from({length:9},(_,i)=>icon[6+i*16]||256),[16,20,24,32,40,48,64,128,256]);
 const gallery=path.join(directory,'resources','prism-gallery');
-for(const file of ['dist/index.html','out/main/index.js','out/main/scan-worker.cjs','out/preload/index.js','node_modules/sharp/package.json','node_modules/koffi/package.json','node_modules/ag-psd/package.json','refboard/RefBoardHost.exe','LICENSE']){
+for(const file of ['dist/index.html','out/main/index.js','out/main/scan-worker.cjs','out/preload/index.js','node_modules/sharp/package.json','node_modules/koffi/package.json','node_modules/ag-psd/package.json','refboard/RefBoardHost.exe','LICENSE','licenses/sax.txt','licenses/THIRD_PARTY.txt']){
  assert.ok(fs.statSync(path.join(gallery,file)).isFile(),file);
 }
 assert.ok(!fs.existsSync(path.join(gallery,'node_modules','canvas')));
