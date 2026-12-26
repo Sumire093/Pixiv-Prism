@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const asar=require('@electron/asar');
-const directory=path.resolve('.build/installer/win-unpacked');
+const ia32=process.env.PRISM_TARGET_ARCH==='ia32';
+const directory=path.resolve(ia32?'.build/installer-ia32/win-ia32-unpacked':'.build/installer/win-unpacked');
 assert.ok(fs.existsSync(path.join(directory,'Prism.exe')));
 assert.equal(require('../package.json').productName,'Prism');
 const archive=path.join(directory,'resources/app.asar');
@@ -77,5 +78,17 @@ assert.equal(profile(false,true),'C:\\Program Files\\pixiv\\data');
 assert.equal(profile(false,false),path.join(directory,'.local-profile'));
 assert.ok(fs.existsSync(path.join(directory,'resources/installed-mode.json')));
 const report={version:require('../package.json').version,archiveEntries:entries,privateDataExcluded:true,installedProfilePerWindowsUser:true,portableProfilePreserved:true,originalImageDownloadIncluded:true,picrandEmbedded:true};
-fs.writeFileSync('.build/installer/verification.json',JSON.stringify(report,null,2));
+if(ia32){
+ for(const file of fs.readdirSync(directory,{recursive:true}).filter(f=>/\.(dll|exe|node)$/i.test(f))){
+  const fd=fs.openSync(path.join(directory,file),'r');
+  const header=Buffer.alloc(64);
+  try{
+   fs.readSync(fd,header,0,64,0);
+   fs.readSync(fd,header,0,6,header.readUInt32LE(60));
+   assert.equal(header.readUInt32LE(0),0x4550,file);
+   assert.equal(header.readUInt16LE(4),0x14c,'Expected x86: '+file);
+  }finally{fs.closeSync(fd)}
+ }
+}
+fs.writeFileSync(path.join(directory,'../verification.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify(report));

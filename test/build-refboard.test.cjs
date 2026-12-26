@@ -19,3 +19,10 @@ test('RefBoard diagnoses missing tools and rejects 32-bit compilers', () => {
   assert.throws(() => selectToolchain('auto', cmd => cmd === 'g++' ? 'i686-w64-mingw32' : query(cmd)), /MinGW/);
   assert.throws(() => selectToolchain('unknown', query), /PRISM_REFBOARD_TOOLCHAIN/);
 });
+
+test('x86 selects Win32 or an i686 compiler without mixing x64 outputs', () => {
+  const both = cmd => cmd.endsWith('vswhere.exe') ? '17.9' : query(cmd);
+  assert.equal(selectToolchain('auto', both, 'ia32').args.at(-1), 'Win32');
+  assert.equal(selectToolchain('auto', cmd => cmd === 'g++' ? 'i686-w64-mingw32' : query(cmd), 'ia32').name, 'mingw');
+  assert.throws(() => selectToolchain('mingw', query, 'ia32'), /ia32/);
+});

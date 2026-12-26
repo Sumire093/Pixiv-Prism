@@ -2,11 +2,12 @@
 const base=require('./electron-builder.config.cjs');
 const fs=require('node:fs/promises');
 const path=require('node:path');
-const installerName='Prism-Installer-'+require('./package.json').version+'-x64.exe';
+const ia32=process.env.PRISM_TARGET_ARCH==='ia32';
+const installerName='Prism-Installer-'+require('./package.json').version+(ia32?'-x86.exe':'-x64.exe');
 const installerDir=process.env.PIXIV_INSTALLER_DIR;
 module.exports={
  ...base,
- directories:{output:'.build/installer'},
+ directories:{output:ia32?'.build/installer-ia32':'.build/installer'},
  async afterAllArtifactBuild({artifactPaths}){
   const installer=artifactPaths.find(file=>path.basename(file)===installerName);
   if(!installer)throw new Error('Missing installer: '+installerName);
@@ -19,7 +20,7 @@ module.exports={
  },
  compression:'maximum',
  extraResources:[...base.extraResources,{from:'assets/installed-mode.json',to:'installed-mode.json'}],
- win:{...base.win,target:[{target:'nsis',arch:['x64']}]},
+ win:{...base.win,target:[{target:'nsis',arch:[ia32?'ia32':'x64']}]},
  nsis:{
   artifactName:installerName,
   oneClick:false,perMachine:false,allowElevation:false,

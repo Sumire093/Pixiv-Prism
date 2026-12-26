@@ -5,11 +5,22 @@ app.setPath('userData',fs.mkdtempSync(path.join(work,'native-')));
 app.whenReady().then(async()=>{
  const dep=n=>require(path.join(base,n));
  const bin=path.join(base,'trash/lib/windows-trash.exe');
+ if(process.arch==='ia32'){
+  assert.ok(!fs.existsSync(bin));
+  const fixture=path.join(work,'prism-recycle-test.txt');
+  fs.writeFileSync(fixture,'Prism test fixture');
+  await require('electron').shell.trashItem(fixture);
+  assert.ok(!fs.existsSync(fixture));
+  const user32=dep('koffi').load('user32.dll');
+  assert.ok(user32.func('__stdcall','GetDesktopWindow','void *',[])());
+  console.log('x86 recycle and Koffi OK');
+ }else{
  assert.ok(fs.existsSync(bin));
  const trash=(await import(pathToFileURL(path.join(base,'trash/index.js')).href)).default;
  await import(pathToFileURL(path.join(base,'trash/lib/windows.js')).href);
  await trash([path.join(work,'no-file-here')],{glob:false});
  console.log('trash modules OK');
+ }
  const sharp=dep('sharp');
  const gif=dep('gifuct-js');
  const data=await sharp({create:{width:1,height:1,channels:4,background:{r:0,g:150,b:250,alpha:1}}}).gif().toBuffer();

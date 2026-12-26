@@ -1,6 +1,6 @@
 # pixiv-Prism
 
-**pixiv-Prism** 是一款非官方的 Windows（x64）Pixiv 桌面客户端。它包含独立编写的桌面浏览、原图下载与作品溯源主程序，并内置深度改造的 **Prism 图库** 与 Direct2D 悬浮参考板，方便你一站式完成浏览作品、归档原图、本地整理与随时回溯源作品页。
+**pixiv-Prism** 是一款非官方的 WindowsPixiv 桌面客户端。它包含独立编写的桌面浏览、原图下载与作品溯源主程序，并内置深度改造的 **Prism 图库** 与 Direct2D 悬浮参考板，方便你一站式完成浏览作品、归档原图、本地整理与随时回溯源作品页。
 
 ## 主要功能
 
@@ -13,7 +13,7 @@
 
 ## 安装与首次使用
 
-1. 在 64 位 Windows 上运行 `Prism-Installer-<版本号>-x64.exe`，按向导选择安装位置并完成安装（如需从源码自行构建，请参阅 [开发指南](docs/DEVELOPMENT.md)）。
+1. 64 位 Windows 推荐使用 `Prism-Installer-<版本号>-x64.exe`。32 位 Windows 可选 `Prism-Installer-<版本号>-x86.exe`（[Electron 43 的 32 位支持计划于 2027 年 1 月结束](https://www.electronjs.org/zh/blog/electron-43-0)），按向导选择安装位置并完成安装（如需从源码自行构建，请参阅 [开发指南](docs/DEVELOPMENT.md)）。
 2. 从桌面或开始菜单打开 **Prism**，在 Pixiv 官网登录。访问网站需要网络连接。
 3. 点击窗口顶部的 **设置 → 选择下载文件夹…**，选定保存原图的位置。之后下载时会直接保存到这里，图库也会从这个文件夹开始浏览。
 

@@ -1,10 +1,12 @@
 'use strict';
 const path=require('node:path');
+const ia32=process.env.PRISM_TARGET_ARCH==='ia32';
+const gallery=ia32?'.build/embedded-gallery-ia32':'.build/embedded-gallery';
 module.exports={
  appId:'pixiv.desktop',
  productName:'Prism',
- electronVersion:'45.1.0',
- electronDist:path.join(__dirname,'node_modules','electron','dist'),
+ electronVersion:ia32?'43.10.1':'45.1.0',
+ electronDist:ia32?path.resolve(__dirname,'.build/electron-43.10.1-ia32'):path.join(__dirname,'node_modules','electron','dist'),
  directories:{output:'.build'},
  asar:true,
  beforePack:require('./scripts/build-gallery.cjs'),
@@ -50,8 +52,8 @@ module.exports={
   {from:'assets/pixiv.ico',to:'pixiv-rounded.ico'},
   // Keep the old icon path available for shortcuts created before 0.1.29.
   {from:'assets/pixiv.ico',to:'pixiv.ico'},
-  {from:'.build/embedded-gallery',to:'prism-gallery',filter:['**/*','!node_modules/**']},
-  {from:'.build/embedded-gallery/node_modules',to:'prism-gallery/node_modules',filter:[
+  {from:gallery,to:'prism-gallery',filter:['**/*','!node_modules/**']},
+  {from:gallery+'/node_modules',to:'prism-gallery/node_modules',filter:[
     '**/*','!**/.v8-cache/**','!**/{demo,examples,__tests__,.github}/**',
     '!**/*.{map,ts,tsx,tsbuildinfo}','!**/{README*,CHANGELOG*,HISTORY*,TODO*}.md',
     ...require('./scripts/gallery-exclusions.json').map(name=>'!'+name+'/**'),

@@ -3,8 +3,9 @@
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const root = path.join(__dirname, '..');
-const gallery = path.join(root, '.build', 'embedded-gallery');
-const sharp = require(path.join(gallery, 'node_modules', 'sharp'));
+const ia32 = process.env.PRISM_TARGET_ARCH === 'ia32';
+const gallery = path.join(root, '.build', ia32 ? 'embedded-gallery-ia32' : 'embedded-gallery');
+const sharp = require(path.join(ia32 ? path.join(root, 'prism-gallery') : gallery, 'node_modules', 'sharp'));
 
 // Prism V3: project a constant-width strip onto parallel fold lines.
 function foldedRibbon() {

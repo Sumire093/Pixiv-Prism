@@ -6,8 +6,9 @@ const {execFileSync}=require('node:child_process');
 // Stage the embedded gallery runtime directly from local prism-gallery sources and npm lockfile.
 const root=path.resolve(__dirname,'..');
 const source=path.join(root,'prism-gallery');
-const target=path.join(root,'.build','embedded-gallery');
-const stageDir=path.join(root,'.build','stage-deps');
+const ia32=process.env.PRISM_TARGET_ARCH==='ia32';
+const target=path.join(root,'.build',ia32?'embedded-gallery-ia32':'embedded-gallery');
+const stageDir=path.join(root,'.build',ia32?'stage-deps-ia32':'stage-deps');
 
 function copy(file,destination){
  const output=path.join(target,destination);
@@ -85,7 +86,7 @@ function writeThirdPartyNotices(modulesDir,destination){
   if(pkg.repository)lines.push(`Repository: ${pkg.repository}`);
   lines.push('');
   let text=pkg.licenseText;
-  if(!text&&pkg.name==='@koromix/koffi-win32-x64'&&byName.get('koffi')?.licenseText){
+  if(!text&&pkg.name.startsWith('@koromix/koffi-win32-')&&byName.get('koffi')?.licenseText){
    text=byName.get('koffi').licenseText;
   }
   if(text){
@@ -95,7 +96,7 @@ function writeThirdPartyNotices(modulesDir,destination){
    lines.push(`(Declared as ${pkg.license} in package.json; no standalone LICENSE file shipped in this npm package.)`);
    lines.push('');
   }
-  if(pkg.name==='@img/sharp-win32-x64'){
+  if(pkg.name.startsWith('@img/sharp-win32-')){
    lines.push('Note: This package bundles prebuilt libvips binaries licensed under LGPL-3.0-or-later.');
    lines.push('Corresponding source code is available at https://github.com/lovell/sharp and https://github.com/libvips/libvips.');
    lines.push('');
@@ -112,12 +113,13 @@ fs.mkdirSync(stageDir,{recursive:true});
 fs.copyFileSync(path.join(source,'package.json'),path.join(stageDir,'package.json'));
 fs.copyFileSync(path.join(source,'package-lock.json'),path.join(stageDir,'package-lock.json'));
 
-runNpm(['ci','--omit=dev','--ignore-scripts','--no-audit','--no-fund','--prefer-offline'],stageDir);
+runNpm(['ci',...(ia32?['--cpu=ia32']:[]),'--omit=dev','--ignore-scripts','--no-audit','--no-fund','--prefer-offline'],stageDir);
 
 const stagedModules=path.join(target,'node_modules');
 removeSafely(stagedModules);
 fs.renameSync(path.join(stageDir,'node_modules'),stagedModules);
 removeSafely(stageDir);
+if(ia32)removeSafely(path.join(stagedModules,'trash'));
 
 fs.rmSync(path.join(target,'out','main','steam-check.cjs'),{force:true});
 copy(path.join(source,'src','main','thumb-worker-v2.cjs'),path.join('out','main','thumb-worker-v2.cjs'));

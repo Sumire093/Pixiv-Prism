@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const source=path.resolve(__dirname,'../prism-gallery');
-const target=path.resolve(__dirname,'../.build/embedded-gallery');
+const target=path.resolve(__dirname,process.env.PRISM_TARGET_ARCH==='ia32'?'../.build/embedded-gallery-ia32':'../.build/embedded-gallery');
 
 // Always build from the same root package.json as the shell, including direct builder runs.
 async function buildGallery(){

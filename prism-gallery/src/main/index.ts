@@ -793,11 +793,11 @@ async function _getRefWinMod() {
   const user32 = k.load('user32.dll')
 
   // FindWindowExW(HWND parent, HWND after, LPCWSTR class, LPCWSTR title) → HWND
-  const findWindowEx = user32.func('FindWindowExW', 'void *', ['void *', 'void *', 'str16', 'str16'])
+  const findWindowEx = user32.func('__stdcall', 'FindWindowExW', 'void *', ['void *', 'void *', 'str16', 'str16'])
   // ShowWindowAsync(HWND, int) → BOOL  —  跨进程安全的窗口显示控制
-  const showWinAsync = user32.func('ShowWindowAsync', 'int32', ['void *', 'int32'])
+  const showWinAsync = user32.func('__stdcall', 'ShowWindowAsync', 'int32', ['void *', 'int32'])
   // AllowSetForegroundWindow(DWORD dwProcessId) → BOOL  —  授权父进程接管前台焦点
-  const allowSetForeground = user32.func('AllowSetForegroundWindow', 'int32', ['uint32'])
+  const allowSetForeground = user32.func('__stdcall', 'AllowSetForegroundWindow', 'int32', ['uint32'])
 
   _refWinMod = { k, findWindowEx, showWinAsync, allowSetForeground }
   return _refWinMod
@@ -2856,6 +2856,7 @@ ipcMain.handle('save-as', async (_event, sourcePath: string) => {
 
 ipcMain.handle('delete-image', async (_event, filePath: string) => {
   const fileRemoved = await recycleImage(filePath, async (file: string) => {
+    if (process.arch === 'ia32') return shell.trashItem(file)
     const { default: trash } = await import('trash')
     await trash([file], { glob: false })
   })

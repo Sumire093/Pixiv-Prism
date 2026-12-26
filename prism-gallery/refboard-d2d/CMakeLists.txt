@@ -12,7 +12,11 @@ add_executable(RefBoardHost
     src/main.cpp
 )
 
-if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+if(PRISM_ARCH STREQUAL "ia32")
+    if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+        message(FATAL_ERROR "RefBoardHost x86 needs a 32-bit compiler")
+    endif()
+elseif(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "RefBoardHost needs a 64-bit compiler")
 endif()
 set_target_properties(RefBoardHost PROPERTIES

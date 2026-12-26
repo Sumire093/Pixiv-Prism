@@ -16,6 +16,7 @@
     "pack:win": "electron-builder --dir --win --x64 --config electron-builder.config.cjs && node scripts/compact-runtime.cjs .build/win-unpacked",
     "compact:win": "node scripts/compact-runtime.cjs",
     "test:download-ui": "electron scripts/test-image-downloads.cjs",
+    "dist:x86": "node --use-env-proxy scripts/dist-x86.cjs",
     "dist:win": "electron-builder --win nsis --x64 --config electron-builder.installer.cjs"
   },
   "productName": "Prism",

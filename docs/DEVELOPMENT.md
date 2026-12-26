@@ -68,3 +68,19 @@ npm.cmd start
 
 - 请勿提交本地构建产物（`.build/`、`node_modules/`）、生成图片/图标、用户会话数据或任何凭据。
 - 许可、项目原创边界、上游修改记录与第三方依赖声明见根目录 [LICENSE](../LICENSE) 与 [NOTICE.md](../NOTICE.md)。
+
+## Windows x86 兼容版
+
+在 Windows x64 构建机上安装根目录和图库的开发依赖。将 i686 MinGW-w64（g++、windres，工具链安装目录建议不含空格）、Ninja、CMake 加入 PATH，或安装 VS 2022 的 Win32 C++ 工具及 SDK。执行 `npm.cmd run dist:x86`，输出位于 `.build/installer-ia32/`。构建时不要同时运行 x64 打包，两者共享前端编译目录。
+
+兼容版固定 Electron 43.10.1 并核对发行包 SHA-256。图标由构建机的 sharp 生成，目标图库使用独立的 ia32 原生模块，参考板使用 Win32 或 i686 编译。回收站使用 Electron 的 shell.trashItem，避免启动仅有 x64 版本的 windows-trash.exe。验证脚本检查解包目录内 EXE、DLL 和 NODE 文件的 PE 架构。
+
+[Electron 43 支持说明](https://www.electronjs.org/zh/blog/electron-43-0)指出 32 位支持计划于 2027 年 1 月结束。64 位系统推荐 x64。两版沿用同一应用 ID 和数据目录。
+
+### x86 回归测试
+
+```powershell
+$dir = '.build/installer-ia32/win-ia32-unpacked'
+& .build/electron-43.10.1-ia32/electron.exe scripts/test-native-images.cjs "$dir/resources"
+node scripts/test-gallery.cjs "$dir/Prism.exe"
+```
